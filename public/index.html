@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mini GenAssist — Local Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Mini GenAssist</h1>
+        <p class="muted">
+          Paste text or logs below — click Analyze. Local stub; replace with
+          Azure OpenAI later.
+        </p>
+      </header>
+
+      <section class="panel">
+        <label for="textInput">Input (logs / text)</label>
+        <textarea
+          id="textInput"
+          rows="10"
+          placeholder="Paste logs or text here..."
+        ></textarea>
+
+        <div class="row">
+          <div class="left">
+            <button id="analyzeBtn" class="btn">Analyze</button>
+            <button id="clearBtn" class="btn ghost">Clear</button>
+          </div>
+          <div class="right">
+            <small id="status">Ready</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden">
+        <h2>Results</h2>
+        <div class="card">
+          <h3>Summary</h3>
+          <p id="summary">—</p>
+        </div>
+        <div class="card-inline">
+          <div class="card small">
+            <h4>Meta</h4>
+            <pre id="meta">—</pre>
+          </div>
+          <div class="card small">
+            <h4>Errors</h4>
+            <ul id="errors"></ul>
+          </div>
+          <div class="card small">
+            <h4>Keywords</h4>
+            <ul id="keywords"></ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="muted">
+        Local demo • No creds stored • Next: Docker + Azure push
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
